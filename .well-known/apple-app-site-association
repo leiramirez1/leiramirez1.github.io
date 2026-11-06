@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["QBSL5YXAH5.com.leidyramirez.dinofit", "QBSL5YXAH5.com.leidyramirez.dinofit.devapp"],
+        "components": [{ "/": "/join*", "comment": "invite links: open Dino Tracker with the code filled in" }]
+      }
+    ]
+  }
+}

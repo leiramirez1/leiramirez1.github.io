@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join me on Dino Tracker</title>
+<meta name="description" content="You're invited to Dino Tracker: track your food and steps with a dino buddy.">
+<meta property="og:title" content="Join me on Dino Tracker 🦕">
+<meta property="og:description" content="Track food and steps together with a dino buddy.">
+<meta property="og:image" content="https://leiramirez1.github.io/icon.png">
+<meta name="apple-itunes-app" content="app-id=6829472442">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #13235E; --ink: #56648A; --blue: #1E88F2; --deep: #1466D6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Nunito, -apple-system, system-ui, sans-serif; color: var(--navy);
+    background: #0D1628 url(/night-lake.jpg) center / cover no-repeat fixed;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  .card {
+    width: 100%; max-width: 380px; text-align: center;
+    background: rgba(255, 255, 255, 0.9); border-radius: 28px; padding: 28px 22px 24px;
+    box-shadow: 0 18px 50px rgba(5, 12, 35, 0.45);
+  }
+  .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 16px rgba(19, 35, 94, 0.25); }
+  h1 { font-weight: 900; font-size: 26px; margin: 16px 0 6px; line-height: 1.2; }
+  p { font-weight: 600; font-size: 16px; line-height: 1.45; color: var(--ink); margin: 0 0 18px; }
+  .code-label { font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+  .code {
+    display: inline-block; font-weight: 900; font-size: 30px; letter-spacing: 0.12em; color: var(--navy);
+    background: #E3F1FE; border: 2px dashed #8CC4F8; border-radius: 16px; padding: 8px 18px; margin-bottom: 6px;
+    user-select: all; -webkit-user-select: all;
+  }
+  .copy { font: inherit; font-weight: 800; font-size: 14px; color: var(--deep); background: none; border: 0; padding: 6px; cursor: pointer; }
+  .btn {
+    display: block; text-decoration: none; font-weight: 900; font-size: 18px; border-radius: 999px; padding: 15px 18px; margin-top: 14px;
+  }
+  .primary { color: #fff; background: linear-gradient(135deg, #3BA2FA, var(--deep)); box-shadow: 0 6px 16px rgba(20, 102, 214, 0.35); }
+  .secondary { color: var(--navy); background: #fff; border: 2px solid #CFE3F8; }
+  .small { font-size: 13px; margin: 16px 0 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/icon.png" alt="Dino Tracker">
+    <h1 id="title">You’re invited to Dino Tracker!</h1>
+    <p id="what">Track your food and steps with a dino buddy, together.</p>
+    <div id="has-code" class="hidden">
+      <div class="code-label" id="code-label">Your code</div>
+      <div class="code" id="code"></div><br>
+      <button class="copy" id="copy" type="button">Copy code</button>
+      <p class="small" id="code-tip">Enter it when you sign up, and you’ll be connected.</p>
+    </div>
+    <a class="btn primary" href="https://apps.apple.com/app/id6829472442">Get Dino Tracker</a>
+    <a class="btn secondary" id="open" href="dinofit://join">I already have the app</a>
+  </main>
+<script>
+  // ?c=ABC123 (family code, 6) or ?c=ABCD2345 (friend code, 8)
+  var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var code = raw.length === 6 || raw.length === 8 ? raw : '';
+  if (code) {
+    var friend = code.length === 8, shown = friend ? code.slice(0, 4) + '-' + code.slice(4) : code;
+    document.getElementById('has-code').classList.remove('hidden');
+    document.getElementById('code').textContent = shown;
+    document.getElementById('code-label').textContent = friend ? 'Your friend code' : 'Your family code';
+    document.getElementById('what').textContent = friend
+      ? 'Be Dino Friends: your dinos hang out together and you can race each other’s steps.'
+      : 'Join their Dino Fam: share meals and steps, and keep each other going.';
+    document.getElementById('open').href = 'dinofit://join?c=' + code;
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(shown) : Promise.reject()).then(function () { b.textContent = 'Copied!'; }, function () { b.textContent = 'Press and hold the code to copy'; });
+    };
+  }
+</script>
+</body>
+</html>
