@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.leidyramirez.dinofit",
+      "sha256_cert_fingerprints": ["67:A0:D9:23:98:54:B2:61:1F:BB:C4:CF:C7:A5:46:2D:3B:3B:76:AE:1B:28:BB:48:18:B9:B9:18:75:7B:EE:28"]
+    }
+  }
+]
