@@ -62,8 +62,6 @@
     <a class="btn secondary" id="open" href="dinofit://join">I already have the app</a>
   </main>
 <script>
-  // Android phones get the Android test version's download page, not Apple's App Store
-  if (/Android/i.test(navigator.userAgent)) document.getElementById('get').href = 'https://dinotrackerapp.github.io/android/';
   // ?c=ABC123 (family code, 6) or ?c=ABCD2345 (friend code, 8)
   var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   var code = raw.length === 6 || raw.length === 8 ? raw : '';
@@ -79,6 +77,17 @@
     document.getElementById('copy').onclick = function () {
       var b = this;
       (navigator.clipboard ? navigator.clipboard.writeText(shown) : Promise.reject()).then(function () { b.textContent = 'Copied!'; }, function () { b.textContent = 'Press and hold the code to copy'; });
+    };
+  }
+  // Android phones get the Android test version's download page, not Apple's App Store. The code goes along: it's
+  // copied first, and the app picks it up the first time it opens (src/lib/copiedInvite.ts, same "Dino Tracker code:")
+  if (/Android/i.test(navigator.userAgent)) {
+    var get = document.getElementById('get');
+    get.href = 'https://dinotrackerapp.github.io/android/';
+    if (code && navigator.clipboard) get.onclick = function (e) {
+      e.preventDefault();
+      var go = function () { location.href = get.href; };
+      navigator.clipboard.writeText('Dino Tracker code: ' + shown).then(go, go);
     };
   }
 </script>
