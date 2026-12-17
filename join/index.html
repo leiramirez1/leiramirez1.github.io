@@ -58,10 +58,12 @@
       <button class="copy" id="copy" type="button">Copy code</button>
       <p class="small" id="code-tip">Enter it when you sign up, and you’ll be connected.</p>
     </div>
-    <a class="btn primary" href="https://apps.apple.com/app/id6829472442">Get Dino Tracker</a>
+    <a class="btn primary" id="get" href="https://apps.apple.com/app/id6829472442">Get Dino Tracker</a>
     <a class="btn secondary" id="open" href="dinofit://join">I already have the app</a>
   </main>
 <script>
+  // Android phones get the Android test version's download page, not Apple's App Store
+  if (/Android/i.test(navigator.userAgent)) document.getElementById('get').href = 'https://dinotrackerapp.github.io/android/';
   // ?c=ABC123 (family code, 6) or ?c=ABCD2345 (friend code, 8)
   var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   var code = raw.length === 6 || raw.length === 8 ? raw : '';
